@@ -16,7 +16,7 @@
 body{background:#17415c;color:#fff6e4;font:600 1.125rem/1.5 Figtree,system-ui,sans-serif}
 h1{font:400 1em/1 Caprasimo,Georgia,serif;text-wrap:balance}
 
-header{min-height:92vh;min-height:92svh;padding:2rem 1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+header{min-height:100vh;min-height:100svh;padding:2rem 1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .loaf{width:min(74vw,34svh,340px);height:auto}
 h1{font-size:clamp(3rem,14vw,5.5rem);margin:1.75rem 0 .75rem}
 p{text-wrap:balance}
@@ -25,15 +25,21 @@ a{display:inline-block;margin-top:2rem;padding:1rem 1.25rem;border-radius:1rem;b
 a:hover{background:#ffd584}
 a:active{transform:translateY(2px)}
 a:focus-visible{outline:3px solid #fff6e4;outline-offset:4px}
-a.more{margin-top:.75rem;padding:.75rem 1rem;background:none;color:#fff6e4;font-size:1.0625rem;text-decoration:underline;text-underline-offset:.25em}
-a.more:hover{background:none;color:#f4c063}
-#menu{background:#f7f0de;color:#6b3f12;padding:4rem 1.75rem 5rem}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.more{margin-top:1rem;padding:.9rem 1.25rem;border:2px solid #f4c063;border-radius:1rem;background:none;color:#fff6e4}
+.more:hover{background:#22526f}
+html:has(dialog[open]){overflow:hidden}
+dialog{margin:auto;border:0;padding:0;outline:0;border-radius:1.25rem;background:#f7f0de;color:#6b3f12;width:min(42rem,calc(100vw - 2rem));max-width:none;max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(8 26 38/.72)}
+.card{padding:1.75rem 1.5rem 2rem}
+.x{position:sticky;top:.75rem;float:right;width:2.75rem;height:2.75rem;margin:-1rem -.75rem 0 0;border:0;border-radius:50%;background:#ecdfc0;color:#54300c;font-size:1.75rem;line-height:1}
 h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.1}
-h2{font-size:clamp(2.75rem,12vw,4.5rem);text-align:center;margin-bottom:2.75rem}
-h3{font-size:1.625rem;margin-bottom:.75rem;color:#54300c}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:2.5rem 4rem;max-width:42rem;margin:0 auto}
+h2{font-size:clamp(2rem,9vw,3.25rem);margin:0 2.25rem 1.5rem 0}
+h3{font-size:clamp(1.1875rem,5vw,1.625rem);margin-bottom:.5rem;color:#54300c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem clamp(1.25rem,6vw,3.5rem)}
 ul{list-style:none;padding:0}
-li{padding:.5rem 0;border-top:1px solid #dcc398;font-size:1.125rem}
+li{padding:.45rem 0;border-top:1px solid #dcc398;font-size:1.0625rem;line-height:1.3}
 </style>
 </head>
 <body>
@@ -51,17 +57,26 @@ li{padding:.5rem 0;border-top:1px solid #dcc398;font-size:1.125rem}
 <p class="site">breadyforit.com</p>
 <p>Homemade sourdough, baked to be shared.</p>
 <a href="https://www.instagram.com/breadyforit_t/">See the bread on Instagram</a>
-<a class="more" href="#menu">See the menu</a>
+<button class="more" type="button" id="open" aria-haspopup="dialog">See the menu</button>
 </header>
-<section id="menu">
-<h2>Winter Menu</h2>
+<dialog id="menu" aria-labelledby="mt" autofocus>
+<div class="card">
+<button class="x" type="button" id="close" aria-label="Close menu">&times;</button>
+<h2 id="mt">Winter Menu</h2>
 <div class="grid">
 <div><h3>Loaf Style</h3><ul><li>Original Loaf</li><li>Sandwich Bread</li><li>Croissant Loaf</li></ul></div>
 <div><h3>Savory Breads</h3><ul><li>Cheddar &amp; Chili Oil</li><li>Everything Bagel &amp; Cheddar</li><li>Italian Herbs &amp; Cheese</li></ul></div>
 <div><h3>Sweet Breads</h3><ul><li>Cinnamon &amp; Brown Sugar</li><li>Oreo</li><li>Espresso &amp; Dark Chocolate</li></ul></div>
 <div><h3>Seasonal Favorites</h3><ul><li>Gingerbread</li><li>Guinness</li><li>S’mores</li></ul></div>
 </div>
-</section>
+</div>
+</dialog>
 </main>
+<script>
+const menu=document.getElementById('menu');
+document.getElementById('open').onclick=()=>menu.showModal();
+document.getElementById('close').onclick=()=>menu.close();
+menu.onclick=e=>{if(e.target===menu)menu.close()};
+</script>
 </body>
 </html>
